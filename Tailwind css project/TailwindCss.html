@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind CSS Page</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Add icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Simple hover animation */
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        
+        /* Mobile menu animation */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .mobile-menu.open {
+            max-height: 300px;
+        }
+        
+        /* Active link style */
+        .active {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Simple Navigation - Fixed at top -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
+                        <i class="fas fa-wind text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">TailwindCSS</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="#features" class="nav-link text-gray-700 hover:text-blue-600">Features</a>
+                    <a href="#examples" class="nav-link text-gray-700 hover:text-blue-600">Examples</a>
+                    <a href="#learn" class="nav-link text-gray-700 hover:text-blue-600">Learn</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-blue-600">Contact</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <button id="menuBtn" class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden bg-white">
+                <div class="py-2">
+                    <a href="#home" class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600">
+                        <i class="fas fa-home mr-3 text-blue-500"></i> Home
+                    </a>
+                    <a href="#features" class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600">
+                        <i class="fas fa-star mr-3 text-yellow-500"></i> Features
+                    </a>
+                    <a href="#examples" class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600">
+                        <i class="fas fa-code mr-3 text-green-500"></i> Examples
+                    </a>
+                    <a href="#learn" class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600">
+                        <i class="fas fa-book mr-3 text-purple-500"></i> Learn
+                    </a>
+                    <a href="#contact" class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600">
+                        <i class="fas fa-envelope mr-3 text-red-500"></i> Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-white py-20 px-4">
+        <div class="container mx-auto">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                    Build Modern Websites with
+                    <span class="text-blue-600">Tailwind CSS</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8">
+                    A utility-first CSS framework packed with classes that can be composed to build any design, directly in your markup.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium shadow hover:shadow-lg transition">
+                        <i class="fas fa-play mr-2"></i> Get Started
+                    </button>
+                    <button class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-6 py-3 rounded-lg font-medium border border-gray-300 transition">
+                        <i class="fas fa-download mr-2"></i> Download
+                    </button>
+                </div>
+                
+                <!-- Preview box -->
+                <div class="mt-16 bg-gray-50 border border-gray-200 rounded-xl p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="text-sm text-gray-500">HTML + Tailwind CSS</div>
+                        <button class="text-blue-600 text-sm">
+                            <i class="fas fa-copy mr-1"></i> Copy
+                        </button>
+                    </div>
+                    <pre class="bg-gray-800 text-gray-200 p-4 rounded-lg overflow-x-auto text-sm">
+&lt;button class="bg-blue-600 text-white px-4 py-2 rounded"&gt;
+  Click Me
+&lt;/button&gt;</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-4 bg-blue-50">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Why Tailwind CSS?</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm card-hover">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-bolt text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Rapid Development</h3>
+                    <p class="text-gray-600">
+                        Build custom designs without ever leaving your HTML. No more switching between files.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm card-hover">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-mobile-alt text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Responsive First</h3>
+                    <p class="text-gray-600">
+                        Every utility class can be applied conditionally at different breakpoints.
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm card-hover">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-paint-brush text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Customizable</h3>
+                    <p class="text-gray-600">
+                        Customize everything from colors to spacing to create your perfect design system.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section id="examples" class="py-20 px-4 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Quick Examples</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Example 1 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Buttons</h3>
+                    <div class="space-y-4 mb-6">
+                        <button class="bg-blue-600 text-white px-4 py-2 rounded">Primary Button</button>
+                        <button class="bg-gray-200 text-gray-800 px-4 py-2 rounded ml-2">Secondary</button>
+                        <button class="bg-red-500 text-white px-4 py-2 rounded ml-2">Danger</button>
+                    </div>
+                    <div class="bg-gray-800 text-gray-200 p-4 rounded-lg text-sm">
+                        class="bg-blue-600 text-white px-4 py-2 rounded"
+                    </div>
+                </div>
+                
+                <!-- Example 2 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Cards</h3>
+                    <div class="bg-white border rounded-lg p-6 shadow-sm mb-6">
+                        <h4 class="font-bold text-lg mb-2">Card Title</h4>
+                        <p class="text-gray-600 mb-4">This is a simple card built with Tailwind CSS.</p>
+                        <button class="bg-blue-600 text-white px-4 py-2 text-sm rounded">Learn More</button>
+                    </div>
+                    <div class="bg-gray-800 text-gray-200 p-4 rounded-lg text-sm">
+                        Use padding, borders, shadows and rounded corners
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learn Section -->
+    <section id="learn" class="py-20 px-4 bg-blue-50">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Start Learning</h2>
+            
+            <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/2 p-8">
+                        <h3 class="text-2xl font-bold mb-4">Learn Tailwind CSS</h3>
+                        <p class="text-gray-600 mb-6">
+                            Follow these steps to get started with Tailwind CSS in your projects:
+                        </p>
+                        <ol class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="bg-blue-100 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center mr-3">1</span>
+                                <span>Install via npm or use the CDN</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-blue-100 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center mr-3">2</span>
+                                <span>Add utility classes to your HTML</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-blue-100 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center mr-3">3</span>
+                                <span>Customize your design with config file</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-blue-100 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center mr-3">4</span>
+                                <span>Build responsive designs with breakpoints</span>
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="md:w-1/2 bg-blue-600 p-8 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold text-white mb-4">Resources</h3>
+                        <ul class="space-y-3">
+                            <li>
+                                <a href="#" class="text-white hover:text-blue-200 flex items-center">
+                                    <i class="fas fa-book mr-3"></i> Official Documentation
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="text-white hover:text-blue-200 flex items-center">
+                                    <i class="fas fa-video mr-3"></i> Video Tutorials
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="text-white hover:text-blue-200 flex items-center">
+                                    <i class="fas fa-code mr-3"></i> Example Projects
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="text-white hover:text-blue-200 flex items-center">
+                                    <i class="fas fa-users mr-3"></i> Community Forum
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 bg-white">
+        <div class="container mx-auto max-w-2xl">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Get in Touch</h2>
+            
+            <div class="bg-white border border-gray-200 rounded-xl p-8 shadow-sm">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-blue-600 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-medium">Email</p>
+                                    <p class="text-gray-600">hello@tailwindexample.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-globe text-blue-600 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-medium">Website</p>
+                                    <p class="text-gray-600">www.tailwindcss.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-code text-blue-600 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-medium">GitHub</p>
+                                    <p class="text-gray-600">github.com/tailwindcss</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">Send a Message</h3>
+                        <div class="space-y-4">
+                            <input type="text" placeholder="Your Name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <input type="email" placeholder="Your Email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <textarea placeholder="Your Message" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg w-full">
+                                Send Message
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 px-4">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-blue-500 rounded flex items-center justify-center">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <span class="text-xl font-bold">TailwindCSS Page</span>
+                    </div>
+                    <p class="text-gray-400">A simple demonstration of Tailwind CSS capabilities.</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-codepen"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2023 Tailwind CSS Page. This is a learning example.</p>
+                <p class="mt-2">Built with Tailwind CSS, HTML, and JavaScript.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Simple JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('open');
+            
+            // Change menu icon
+            const icon = menuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    if (mobileMenu.classList.contains('open')) {
+                        mobileMenu.classList.remove('open');
+                        const icon = menuBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                    
+                    // Scroll to element
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active link
+                    document.querySelectorAll('.nav-link').forEach(navLink => {
+                        navLink.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Update active link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
